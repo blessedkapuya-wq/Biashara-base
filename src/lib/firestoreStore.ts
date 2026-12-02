@@ -209,9 +209,9 @@ export function subscribeProducts(
   return onSnapshot(
     q,
     (snapshot) => {
-      const items = snapshot.docs.map((d) =>
-        docToProduct(d.data() as Record<string, unknown>, d.id)
-      );
+      const items = snapshot.docs
+        .map((d) => docToProduct(d.data() as Record<string, unknown>, d.id))
+        .filter((p) => p.id !== 'prod-design-bundle');
       const stepOrder: Record<string, number> = {
         'prod-offer-finder': 0,
         'prod-product-validator': 1,
@@ -378,6 +378,16 @@ export async function toggleProductArchiveInCloud(
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteProductFromCloud(productId: string): Promise<void> {
+  const safeId = sanitizeId(productId);
+  const path = `products/${safeId}`;
+  try {
+    await deleteDoc(doc(db, 'products', safeId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
 

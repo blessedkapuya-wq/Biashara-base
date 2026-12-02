@@ -30,6 +30,7 @@ import {
 } from './lib/firebase';
 import {
   createOrderInCloud,
+  deleteProductFromCloud,
   deleteTestimonialFromCloud,
   deleteWaitlistEntry,
   publishProductToCloud,
@@ -139,6 +140,7 @@ export default function App() {
   );
 
   const autoSeededRef = useRef(false);
+  const designBundleCleanedRef = useRef(false);
 
   const isAdmin = Boolean(
     user?.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL
@@ -155,6 +157,15 @@ export default function App() {
   useEffect(() => {
     const unsub = subscribeProducts(isAdmin, (cloudProducts, fromCloud) => {
       if (fromCloud) {
+        if (isAdmin && user && !designBundleCleanedRef.current) {
+          designBundleCleanedRef.current = true;
+          try {
+            localStorage.removeItem('bb_design_bundle_cloud_managed');
+          } catch {
+            // Ignore storage error
+          }
+          void deleteProductFromCloud('prod-design-bundle');
+        }
         setProducts(cloudProducts);
         setCloudSynced(true);
       } else {
