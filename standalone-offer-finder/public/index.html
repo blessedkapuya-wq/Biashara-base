@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Niche & First Offer Finder — BiasharaBase</title>
+    <meta
+      name="description"
+      content="Pick your skill and target buyer to generate a clear, ready-to-validate first digital product offer (Web App, Mini-Course, or Launch Kit)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0d12;
+        --bg-panel: #11161f;
+        --bg-inset: #0b0f15;
+        --border: #1f2937;
+        --border-strong: #2b3547;
+        --text: #edf2f7;
+        --text-soft: #cbd5e1;
+        --text-muted: #8b97a8;
+        --amber: #e5a93c;
+        --amber-hover: #f3c15a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .font-display {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        margin: 0;
+      }
+      .font-mono {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-inset);
+      }
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 16px 20px;
+      }
+      .header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .kicker {
+        font-size: 12px;
+        color: var(--amber);
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 6px;
+        padding: 9px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-panel);
+        color: var(--text-soft);
+      }
+      .btn:hover {
+        border-color: var(--amber);
+      }
+      .btn-primary {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: #0a0d12;
+      }
+      .btn-primary:hover {
+        background: var(--amber-hover);
+      }
+      main.container {
+        padding-top: 28px;
+        padding-bottom: 48px;
+      }
+      .grid-main {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        .grid-main {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        border-radius: 8px;
+        padding: 20px;
+      }
+      .section-sep {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+      .subtext {
+        font-size: 12px;
+        color: #94a3b8;
+        margin: 4px 0 0;
+        line-height: 1.5;
+      }
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      @media (max-width: 520px) {
+        .choice-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .choice-btn {
+        text-align: left;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-inset);
+        color: var(--text-soft);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .choice-btn.active {
+        border-color: var(--amber);
+        background: rgba(229, 169, 60, 0.12);
+        color: var(--amber);
+      }
+      .stack-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .stack-btn {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+      .stack-btn small {
+        color: var(--text-muted);
+        font-weight: 400;
+      }
+      label.field {
+        display: block;
+        margin-top: 12px;
+      }
+      label.field span {
+        display: block;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-inset);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+        outline: none;
+      }
+      input:focus {
+        border-color: var(--amber);
+      }
+      .tabs {
+        display: inline-flex;
+        gap: 4px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-inset);
+        border-radius: 6px;
+        padding: 4px;
+      }
+      .tab-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .tab-btn.active {
+        background: var(--amber);
+        color: #0a0d12;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg-inset);
+        border-radius: 6px;
+        padding: 14px;
+        margin-top: 16px;
+      }
+      .metric-label {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      .metric-val {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .cols-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      @media (max-width: 640px) {
+        .cols-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      ul.clean {
+        margin: 8px 0 0;
+        padding-left: 16px;
+        font-size: 12px;
+        color: var(--text-soft);
+        line-height: 1.6;
+      }
+      .cols-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 640px) {
+        .cols-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .shortlist-item {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-row">
+        <div>
+          <div class="kicker font-mono">BiasharaBase · Step 0 Beginner Tool</div>
+          <h1>Niche &amp; First Offer Finder</h1>
+        </div>
+        <a
+          class="btn btn-primary"
+          href="https://product-idea-validator-kit.blessedkapuya.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Next: Step 1 Idea Validator &rarr;
+        </a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid-main">
+        <section class="panel">
+          <h2 style="font-size: 15px; font-weight: 600">1. Choose What You Can Help With</h2>
+          <p class="subtext">Pick the everyday skill people already ask you about.</p>
+          <div id="strength-grid" class="choice-grid"></div>
+
+          <div class="section-sep">
+            <h2 style="font-size: 15px; font-weight: 600">2. Who Will Buy This First?</h2>
+            <div id="buyer-grid" class="choice-grid"></div>
+            <label class="field">
+              <span>Optional: Specific niche (e.g. Salon Owners, Tailors, Coaches)</span>
+              <input id="niche-input" type="text" maxlength="48" placeholder="Leave blank for general buyer group" />
+            </label>
+          </div>
+
+          <div class="section-sep">
+            <h2 style="font-size: 15px; font-weight: 600">3. Your Build Time</h2>
+            <div id="window-list" class="stack-list"></div>
+          </div>
+        </section>
+
+        <section style="display: flex; flex-direction: column; gap: 20px">
+          <div class="panel">
+            <div class="header-row" style="border-bottom: 1px solid var(--border); padding-bottom: 14px">
+              <div>
+                <div class="kicker font-mono">3 Recommended Digital Formats (No PDFs)</div>
+                <h2 style="font-size: 17px; font-weight: 600; margin-top: 2px">
+                  Pick Your First Offer Format
+                </h2>
+              </div>
+              <div id="format-tabs" class="tabs"></div>
+            </div>
+
+            <div style="margin-top: 16px">
+              <div class="header-row">
+                <h3 id="offer-title" style="font-size: 19px; font-weight: 600"></h3>
+                <span id="offer-price" class="font-mono" style="color: var(--amber); font-weight: 600"></span>
+              </div>
+              <p id="offer-promise" style="font-size: 14px; color: var(--text-soft); margin: 10px 0 6px; line-height: 1.55"></p>
+              <p id="offer-trigger" class="subtext"></p>
+
+              <div class="metrics">
+                <div>
+                  <div class="metric-label">Suggested Price</div>
+                  <div id="metric-price" class="metric-val font-mono"></div>
+                </div>
+                <div>
+                  <div class="metric-label">First 10 Sales Goal</div>
+                  <div id="metric-goal" class="metric-val font-mono" style="color: var(--amber)"></div>
+                </div>
+                <div>
+                  <div class="metric-label">Delivery Channel</div>
+                  <div class="metric-val font-mono">Selar + Instant Link</div>
+                </div>
+              </div>
+
+              <div class="cols-2 section-sep">
+                <div>
+                  <div style="font-size: 12px; font-weight: 600">What Buyers Receive</div>
+                  <ul id="deliverables-list" class="clean"></ul>
+                </div>
+                <div>
+                  <div style="font-size: 12px; font-weight: 600">7-Day Action Plan</div>
+                  <ul id="steps-list" class="clean"></ul>
+                </div>
+              </div>
+
+              <div class="cols-3 section-sep">
+                <label class="field" style="margin-top: 0">
+                  <span>Customize Title</span>
+                  <input id="custom-title" type="text" placeholder="Keep generated title" />
+                </label>
+                <label class="field" style="margin-top: 0">
+                  <span>Price (USD)</span>
+                  <input id="custom-usd" type="number" min="1" max="999" placeholder="12" />
+                </label>
+                <label class="field" style="margin-top: 0">
+                  <span>TZS Label</span>
+                  <input id="custom-tzs" type="text" placeholder="TZS 30,000" />
+                </label>
+              </div>
+
+              <div class="actions-row section-sep">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <button id="save-btn" type="button" class="btn btn-primary">Save to Shortlist</button>
+                  <button id="copy-btn" type="button" class="btn">Copy Selar Listing</button>
+                </div>
+                <button id="download-btn" type="button" class="btn" style="color: var(--amber)">
+                  Download Blueprint (.txt)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="header-row">
+              <h2 id="shortlist-heading" style="font-size: 14px; font-weight: 600">Saved Offer Shortlist (0)</h2>
+              <span style="font-size: 11px; color: var(--text-muted)">Saved locally in your browser</span>
+            </div>
+            <div id="shortlist-body" style="margin-top: 10px"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const STRENGTHS = [
+        { id: "sales", label: "Sales & Closing DMs", focus: "turning casual inquiries and WhatsApp chats into paid orders" },
+        { id: "design", label: "Design & Branding", focus: "looking trustworthy online quickly without hiring a costly agency" },
+        { id: "automation", label: "Tech & Automations", focus: "connecting checkout links and instant digital delivery cleanly" },
+        { id: "teaching", label: "Teaching & Coaching", focus: "turning scattered skills into a clear step-by-step client result" },
+        { id: "operations", label: "Planning & Trackers", focus: "organizing orders, income, and follow-ups in one calm place" },
+        { id: "content", label: "Content & Marketing", focus: "writing daily posts and offer hooks that bring buyers to checkout" },
+      ];
+      const BUYERS = [
+        { id: "local-shops", label: "Local Business Owners" },
+        { id: "creators", label: "Creators & Coaches" },
+        { id: "freelancers", label: "Freelancers & Solo Pros" },
+        { id: "beginners", label: "First-Time Sellers" },
+      ];
+      const WINDOWS = [
+        { id: "weekend", label: "Weekend (2–3 days)", note: "Fast starter tool or kit" },
+        { id: "one-week", label: "1 Week", note: "Guided offer + walkthrough" },
+        { id: "two-weeks", label: "2 Weeks", note: "Full flagship workflow" },
+      ];
+      const FORMATS = ["Launch Kit", "Web App", "Mini-Course"];
+      const STORAGE_KEY = "biasharabase_standalone_shortlist_v1";
+
+      const state = {
+        strength: "sales",
+        buyer: "local-shops",
+        buildWindow: "weekend",
+        nicheNote: "",
+        format: "Web App",
+        customTitle: "",
+        customUsd: "",
+        customTzs: "",
+        shortlist: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
+      };
+
+      function getOfferSpec() {
+        const s = STRENGTHS.find((x) => x.id === state.strength) || STRENGTHS[0];
+        const b = BUYERS.find((x) => x.id === state.buyer) || BUYERS[0];
+        const aud = state.nicheNote.trim() || b.label;
+        const titles = {
+          sales: {
+            "Web App": `${aud} DM-to-Order Follow-Up App`,
+            "Mini-Course": `Calm WhatsApp & DM Closing Mini-Course for ${aud}`,
+            "Launch Kit": `${aud} 14-Day Sales Scripts & Offer Kit`,
+          },
+          design: {
+            "Web App": `${aud} Instant Offer Card & Bio Builder`,
+            "Mini-Course": `Clean Visual Trust Workshop for ${aud}`,
+            "Launch Kit": `${aud} Storefront Lookbook & Launch Kit`,
+          },
+          automation: {
+            "Web App": `${aud} Order & Auto-Delivery Tracker`,
+            "Mini-Course": `Selar + Automated Delivery Setup for ${aud}`,
+            "Launch Kit": `${aud} Zero-Manual Checkout Launch Kit`,
+          },
+          teaching: {
+            "Web App": `${aud} Client Milestone & Lesson Tracker`,
+            "Mini-Course": `Record & Sell Your First Workshop for ${aud}`,
+            "Launch Kit": `${aud} Curriculum & Cohort Launch Kit`,
+          },
+          operations: {
+            "Web App": `${aud} Daily Profit & Stock Calculator`,
+            "Mini-Course": `1-Hour Business Cashflow Control for ${aud}`,
+            "Launch Kit": `${aud} Weekly Ops & Pricing Kit`,
+          },
+          content: {
+            "Web App": `${aud} Offer Hook & Post Planner App`,
+            "Mini-Course": `30-Minute Content That Converts for ${aud}`,
+            "Launch Kit": `${aud} 30-Day Launch Content Kit`,
+          },
+        }[state.strength];
+
+        const defaults = {
+          "Launch Kit": {
+            usd: 7,
+            tzs: "TZS 15,000",
+            trigger: "Low impulse price—easy first yes from buyers who want ready-to-use structure.",
+            deliverables: [
+              "Ready-to-customize offer structure & buyer copy prompts",
+              "USD & TZS starter pricing worksheet",
+              "Step-by-step Selar checkout launch checklist",
+            ],
+          },
+          "Web App": {
+            usd: 12,
+            tzs: "TZS 30,000",
+            trigger: "High perceived value because buyers can test a live browser preview before checkout.",
+            deliverables: [
+              "Hosted interactive browser tool (desktop & mobile)",
+              "Local browser save + exportable summary brief",
+              "Instant post-purchase link delivery via Selar",
+            ],
+          },
+          "Mini-Course": {
+            usd: 15,
+            tzs: "TZS 38,000",
+            trigger: "Ideal when buyers want to watch you walk through every click in 45–60 minutes.",
+            deliverables: [
+              "3 short, practical screen-recorded action lessons",
+              "Interactive implementation checklist & milestones",
+              "Real workflow walkthrough from setup to first sale",
+            ],
+          },
+        }[state.format];
+
+        const title = state.customTitle.trim() || titles[state.format];
+        const usd = Number(state.customUsd) > 0 ? Number(state.customUsd) : defaults.usd;
+        const tzs = state.customTzs.trim() || defaults.tzs;
+        const promise = `Helps ${aud.toLowerCase()} get consistent results with ${s.focus}—without complex tools or guesswork.`;
+        const pace =
+          state.buildWindow === "weekend"
+            ? "Build MVP in 48 hours"
+            : state.buildWindow === "one-week"
+              ? "Build & polish in 5 days"
+              : "Build full flagship flow in 10 days";
+
+        const steps = [
+          `Day 1–2: ${pace} focused on one clear outcome.`,
+          `Day 3–4: Test demand with 5–10 real ${aud.toLowerCase()} using Product Idea Validator Kit.`,
+          `Day 5–7: Publish Selar checkout at $${usd} (${tzs}) and share your live preview.`,
+        ];
+
+        const selarCopy = [
+          title,
+          "",
+          promise,
+          "",
+          `Format: ${state.format}`,
+          `Price: $${usd} USD (${tzs})`,
+          "",
+          "What is included:",
+          ...defaults.deliverables.map((d) => `- ${d}`),
+        ].join("\n");
+
+        return { title, usd, tzs, promise, trigger: defaults.trigger, deliverables: defaults.deliverables, steps, selarCopy, aud };
+      }
+
+      function render() {
+        const strengthGrid = document.getElementById("strength-grid");
+        strengthGrid.innerHTML = "";
+        STRENGTHS.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `choice-btn ${state.strength === item.id ? "active" : ""}`;
+          btn.textContent = item.label;
+          btn.onclick = () => {
+            state.strength = item.id;
+            state.customTitle = "";
+            document.getElementById("custom-title").value = "";
+            render();
+          };
+          strengthGrid.appendChild(btn);
+        });
+
+        const buyerGrid = document.getElementById("buyer-grid");
+        buyerGrid.innerHTML = "";
+        BUYERS.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `choice-btn ${state.buyer === item.id ? "active" : ""}`;
+          btn.textContent = item.label;
+          btn.onclick = () => {
+            state.buyer = item.id;
+            state.customTitle = "";
+            document.getElementById("custom-title").value = "";
+            render();
+          };
+          buyerGrid.appendChild(btn);
+        });
+
+        const windowList = document.getElementById("window-list");
+        windowList.innerHTML = "";
+        WINDOWS.forEach((w) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `choice-btn stack-btn ${state.buildWindow === w.id ? "active" : ""}`;
+          btn.innerHTML = `<span>${w.label}</span><small>${w.note}</small>`;
+          btn.onclick = () => {
+            state.buildWindow = w.id;
+            render();
+          };
+          windowList.appendChild(btn);
+        });
+
+        const tabs = document.getElementById("format-tabs");
+        tabs.innerHTML = "";
+        FORMATS.forEach((f) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tab-btn ${state.format === f ? "active" : ""}`;
+          btn.textContent = f;
+          btn.onclick = () => {
+            state.format = f;
+            state.customTitle = "";
+            state.customUsd = "";
+            state.customTzs = "";
+            document.getElementById("custom-title").value = "";
+            document.getElementById("custom-usd").value = "";
+            document.getElementById("custom-tzs").value = "";
+            render();
+          };
+          tabs.appendChild(btn);
+        });
+
+        const spec = getOfferSpec();
+        document.getElementById("offer-title").textContent = spec.title;
+        document.getElementById("offer-price").textContent = `$${spec.usd} USD · ${spec.tzs}`;
+        document.getElementById("offer-promise").textContent = spec.promise;
+        document.getElementById("offer-trigger").textContent = `Why beginners buy it: ${spec.trigger}`;
+        document.getElementById("metric-price").textContent = `$${spec.usd} USD`;
+        document.getElementById("metric-goal").textContent = `$${spec.usd * 10} USD`;
+
+        const delList = document.getElementById("deliverables-list");
+        delList.innerHTML = spec.deliverables.map((d) => `<li>${d}</li>`).join("");
+
+        const stepsList = document.getElementById("steps-list");
+        stepsList.innerHTML = spec.steps.map((s) => `<li>${s}</li>`).join("");
+
+        document.getElementById("shortlist-heading").textContent = `Saved Offer Shortlist (${state.shortlist.length})`;
+        const slBody = document.getElementById("shortlist-body");
+        if (!state.shortlist.length) {
+          slBody.innerHTML = `<p class="subtext">Save 2–3 offer ideas above to compare them and test your favorite in Product Idea Validator Kit.</p>`;
+        } else {
+          slBody.innerHTML = "";
+          state.shortlist.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "shortlist-item";
+            row.innerHTML = `
+              <div>
+                <div style="font-size:12px;font-weight:600">${item.title}</div>
+                <div class="font-mono" style="font-size:11px;color:var(--text-muted)">${item.format} · $${item.usd} USD · ${item.tzs} · ${item.aud}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn" data-copy="${item.id}">Copy</button>
+                <button type="button" class="btn" data-del="${item.id}">Remove</button>
+              </div>
+            `;
+            row.querySelector(`[data-copy="${item.id}"]`).onclick = () => {
+              navigator.clipboard?.writeText(item.selarCopy).catch(() => {});
+            };
+            row.querySelector(`[data-del="${item.id}"]`).onclick = () => {
+              state.shortlist = state.shortlist.filter((x) => x.id !== item.id);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state.shortlist));
+              render();
+            };
+            slBody.appendChild(row);
+          });
+        }
+      }
+
+      document.getElementById("niche-input").oninput = (e) => {
+        state.nicheNote = e.target.value;
+        render();
+      };
+      document.getElementById("custom-title").oninput = (e) => {
+        state.customTitle = e.target.value;
+        render();
+      };
+      document.getElementById("custom-usd").oninput = (e) => {
+        state.customUsd = e.target.value;
+        render();
+      };
+      document.getElementById("custom-tzs").oninput = (e) => {
+        state.customTzs = e.target.value;
+        render();
+      };
+
+      document.getElementById("save-btn").onclick = () => {
+        const spec = getOfferSpec();
+        state.shortlist.unshift({
+          id: "saved-" + Date.now(),
+          format: state.format,
+          title: spec.title,
+          usd: spec.usd,
+          tzs: spec.tzs,
+          aud: spec.aud,
+          selarCopy: spec.selarCopy,
+        });
+        state.shortlist = state.shortlist.slice(0, 12);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.shortlist));
+        render();
+      };
+
+      document.getElementById("copy-btn").onclick = () => {
+        const spec = getOfferSpec();
+        navigator.clipboard?.writeText(spec.selarCopy).catch(() => {});
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Selar Copy Copied";
+        setTimeout(() => {
+          btn.textContent = "Copy Selar Listing";
+        }, 1800);
+      };
+
+      document.getElementById("download-btn").onclick = () => {
+        const spec = getOfferSpec();
+        const text = [
+          "BIASHARABASE — NICHE & FIRST OFFER BLUEPRINT",
+          "============================================",
+          `Product Title: ${spec.title}`,
+          `Format: ${state.format}`,
+          `Starter Price: $${spec.usd} USD (${spec.tzs})`,
+          `First 10 Sales Goal: $${spec.usd * 10} USD`,
+          "",
+          "PROMISE",
+          spec.promise,
+          "",
+          "DELIVERABLES",
+          ...spec.deliverables.map((d) => `- ${d}`),
+          "",
+          "7-DAY PLAN",
+          ...spec.steps.map((s) => `- ${s}`),
+          "",
+          "SELAR LISTING COPY",
+          spec.selarCopy,
+        ].join("\n");
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "first-offer-blueprint.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      };
+
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,355 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'blessedkapuya@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'id',
+        'title',
+        'category',
+        'tagline',
+        'description',
+        'stack',
+        'version',
+        'imageUrl',
+        'basePrice',
+        'deliverables',
+        'sandboxType',
+        'featured',
+        'archived',
+        'salesCount',
+        'ownerId',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'title',
+        'category',
+        'tagline',
+        'description',
+        'stack',
+        'version',
+        'imageUrl',
+        'basePrice',
+        'localPriceLabel',
+        'deliverables',
+        'sandboxType',
+        'liveDemoUrl',
+        'selarUrl',
+        'featured',
+        'archived',
+        'salesCount',
+        'ownerId',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+      data.category in ['Web Apps', 'Courses', 'Launch Kits'] &&
+      data.tagline is string && data.tagline.size() >= 4 && data.tagline.size() <= 240 &&
+      data.description is string && data.description.size() >= 4 && data.description.size() <= 1200 &&
+      data.stack is string && data.stack.size() >= 2 && data.stack.size() <= 120 &&
+      data.version is string && data.version.size() >= 1 && data.version.size() <= 24 &&
+      data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 300 &&
+      data.basePrice is number && data.basePrice >= 1 && data.basePrice <= 9999 &&
+      (!('localPriceLabel' in data) || (data.localPriceLabel is string && data.localPriceLabel.size() <= 40)) &&
+      data.deliverables is list && data.deliverables.size() >= 1 && data.deliverables.size() <= 12 &&
+      data.deliverables[0] is string && data.deliverables[0].size() <= 200 &&
+      data.sandboxType in ['saas-billing', 'commerce', 'kanban', 'portal', 'cymatic', 'docs', 'course-syllabus', 'offer-finder'] &&
+      (!('liveDemoUrl' in data) || (data.liveDemoUrl is string && data.liveDemoUrl.size() <= 300)) &&
+      (!('selarUrl' in data) || (data.selarUrl is string && data.selarUrl.size() <= 300)) &&
+      data.featured is bool &&
+      data.archived is bool &&
+      data.salesCount is number && data.salesCount >= 0 && data.salesCount <= 1000000 &&
+      isValidId(data.ownerId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'licenseKey',
+        'buyerName',
+        'buyerEmail',
+        'createdAt',
+        'items',
+        'subtotal',
+        'discountAmount',
+        'totalPaid'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'licenseKey',
+        'buyerName',
+        'buyerEmail',
+        'createdAt',
+        'items',
+        'subtotal',
+        'discountAmount',
+        'totalPaid'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == request.auth.uid &&
+      data.licenseKey is string && data.licenseKey.size() >= 8 && data.licenseKey.size() <= 48 &&
+      data.buyerName is string && data.buyerName.size() >= 1 && data.buyerName.size() <= 120 &&
+      data.buyerEmail is string && data.buyerEmail.size() >= 3 && data.buyerEmail.size() <= 160 &&
+      data.createdAt is timestamp &&
+      data.items is list && data.items.size() >= 1 && data.items.size() <= 20 &&
+      data.items[0] is map &&
+      data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 100000 &&
+      data.discountAmount is number && data.discountAmount >= 0 && data.discountAmount <= 100000 &&
+      data.totalPaid is number && data.totalPaid >= 0 && data.totalPaid <= 100000;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+        'id',
+        'bundleTitle',
+        'bundleTagline',
+        'bundlePriceUsd',
+        'bundleEnabled',
+        'ownerId',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'bundleTitle',
+        'bundleTagline',
+        'bundlePriceUsd',
+        'bundleLocalPriceLabel',
+        'bundleSelarUrl',
+        'bundleEnabled',
+        'ownerId',
+        'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.bundleTitle is string && data.bundleTitle.size() >= 2 && data.bundleTitle.size() <= 120 &&
+      data.bundleTagline is string && data.bundleTagline.size() >= 4 && data.bundleTagline.size() <= 240 &&
+      data.bundlePriceUsd is number && data.bundlePriceUsd >= 1 && data.bundlePriceUsd <= 9999 &&
+      (!('bundleLocalPriceLabel' in data) || (data.bundleLocalPriceLabel is string && data.bundleLocalPriceLabel.size() <= 40)) &&
+      (!('bundleSelarUrl' in data) || (data.bundleSelarUrl is string && data.bundleSelarUrl.size() <= 300)) &&
+      data.bundleEnabled is bool &&
+      isValidId(data.ownerId) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+        'id',
+        'authorName',
+        'roleOrLocation',
+        'productTitle',
+        'quote',
+        'published',
+        'ownerId',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'authorName',
+        'roleOrLocation',
+        'productTitle',
+        'quote',
+        'resultMetric',
+        'published',
+        'ownerId',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80 &&
+      data.roleOrLocation is string && data.roleOrLocation.size() >= 2 && data.roleOrLocation.size() <= 80 &&
+      data.productTitle is string && data.productTitle.size() >= 2 && data.productTitle.size() <= 120 &&
+      data.quote is string && data.quote.size() >= 8 && data.quote.size() <= 400 &&
+      (!('resultMetric' in data) || (data.resultMetric is string && data.resultMetric.size() <= 60)) &&
+      data.published is bool &&
+      isValidId(data.ownerId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidWaitlistEntry(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'interest', 'createdAt']) &&
+      data.keys().hasOnly(['id', 'name', 'email', 'interest', 'createdAt']) &&
+      isValidId(data.id) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+      data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
+      data.interest in ['Courses', 'Launch Kits', 'Both'] &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Storefront Products: Active items are public; only verified admin creators can write.
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (existing().archived == false || isAdmin());
+      allow list: if resource.data.archived == false || isBootstrappedAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == productId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['basePrice', 'localPriceLabel', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['archived', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['salesCount', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'category', 'tagline', 'description', 'stack', 'version',
+            'imageUrl', 'basePrice', 'localPriceLabel', 'deliverables',
+            'sandboxType', 'liveDemoUrl', 'selarUrl', 'featured', 'archived', 'salesCount', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(productId) && isAdmin();
+    }
+
+    // Storefront Bundle Config: Public single-doc read; admin-only write.
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(configId)
+        && isValidSiteConfig(incoming())
+        && incoming().id == configId
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(configId)
+        && isValidSiteConfig(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'bundleTitle', 'bundleTagline', 'bundlePriceUsd', 'bundleLocalPriceLabel',
+          'bundleSelarUrl', 'bundleEnabled', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Customer Proof / Buyer Wins: Published items public; admin-only write.
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isBootstrappedAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().id == testimonialId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'authorName', 'roleOrLocation', 'productTitle', 'quote', 'resultMetric', 'published', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() && isValidId(testimonialId) && isAdmin();
+    }
+
+    // Upcoming Course / Launch Kit Waitlist: Public append-only create; strictly admin-only read/delete.
+    match /waitlist/{entryId} {
+      allow get: if isValidId(entryId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isValidId(entryId)
+        && isValidWaitlistEntry(incoming())
+        && incoming().id == entryId
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(entryId) && isAdmin();
+    }
+
+    // Buyer License Orders: Strict PII isolation (owner or admin only).
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().id == orderId
+        && incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // Admin Registry: Read-only self-check; never client-writable.
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isVerifiedUser() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

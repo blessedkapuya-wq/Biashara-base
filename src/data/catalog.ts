@@ -1,0 +1,282 @@
+import {
+  LicenseOrder,
+  LicenseTierId,
+  LicenseTierMeta,
+  StorefrontBundleConfig,
+  WebAppProduct,
+} from '../types/store';
+
+export const DEFAULT_BUNDLE_CONFIG: StorefrontBundleConfig = {
+  id: 'storefront',
+  bundleTitle: 'Complete 3-Step Beginner Bundle',
+  bundleTagline:
+    'Get Idea Validator ($7) + Page Studio ($24) + Quiet Sales Engine ($10) together in one launch kit.',
+  bundlePriceUsd: 32,
+  bundleLocalPriceLabel: 'TZS 85,000',
+  bundleSelarUrl: '',
+  bundleEnabled: true,
+};
+
+export const LICENSE_TIERS: Record<LicenseTierId, LicenseTierMeta> = {
+  personal: {
+    id: 'personal',
+    name: 'Personal',
+    scope: '1 commercial or personal project',
+    multiplier: 1,
+  },
+  studio: {
+    id: 'studio',
+    name: 'Studio',
+    scope: 'Up to 5 client or internal deployments',
+    multiplier: 2.2,
+  },
+  extended: {
+    id: 'extended',
+    name: 'Extended',
+    scope: 'Unlimited SaaS & white-label redistribution',
+    multiplier: 4.5,
+  },
+};
+
+export function getTierPrice(basePrice: number, tier: LicenseTierId): number {
+  return Math.round(basePrice * LICENSE_TIERS[tier].multiplier);
+}
+
+export const INITIAL_PRODUCTS: WebAppProduct[] = [
+  {
+    id: 'prod-offer-finder',
+    title: 'Niche & First Offer Finder',
+    category: 'Launch Kits',
+    tagline:
+      'Step 0 · Pick your skills and audience to uncover a profitable first digital product idea in minutes.',
+    description:
+      'Built for complete beginners who are not sure what to sell yet. Match what you already know to a real buyer problem and generate a clear Web App, Course, or Launch Kit offer ready for Step 1 validation.',
+    stack: 'Interactive Tool · Beginner Offer Builder · Instant Access',
+    version: 'v1.0',
+    imageUrl: '/src/assets/images/webapp_docs_workspace_1795765117550.jpg',
+    basePrice: 5,
+    localPriceLabel: 'TZS 10,000',
+    deliverables: [
+      'Interactive Niche & First Offer Finder web tool',
+      'Skill-to-audience offer matcher across Web Apps, Courses & Kits',
+      'Suggested USD & TZS starter pricing calculator',
+      'Direct handoff into Product Idea Validator Kit',
+    ],
+    sandboxType: 'offer-finder',
+    featured: false,
+    archived: true,
+    salesCount: 0,
+  },
+  {
+    id: 'prod-product-validator',
+    title: 'Product Idea Validator Kit',
+    category: 'Web Apps',
+    tagline:
+      'Step 1 · Test whether people will pay for your digital product idea before spending weeks building.',
+    description:
+      'The ideal starting point for beginners. Score your market demand, run fast buyer checks, and verify willingness to pay before launching your first digital product.',
+    stack: 'Web App · Starter Validation Tool · Instant Selar Delivery',
+    version: 'v1.0',
+    imageUrl: '/src/assets/images/webapp_workspace_kanban_1795765117370.jpg',
+    basePrice: 7,
+    localPriceLabel: 'TZS 15,000',
+    deliverables: [
+      'Full web application access & scoring workflow',
+      'Instant digital delivery via Selar & Make automation',
+      'Step-by-step beginner validation checklist',
+      'Future product updates included',
+    ],
+    sandboxType: 'kanban',
+    liveDemoUrl: 'https://product-idea-validator-kit.blessedkapuya.workers.dev',
+    selarUrl: 'https://selar.com/17tgm219sm',
+    featured: true,
+    archived: false,
+    salesCount: 0,
+  },
+  {
+    id: 'prod-sale-page-studio',
+    title: 'BiasharaBase Page Studio',
+    category: 'Web Apps',
+    tagline:
+      'Step 2 · Build and launch a high-converting digital product sales page in minutes—no coding needed.',
+    description:
+      'Standalone Sales Page & Idea Test Builder designed for beginners launching their first digital offer. Assemble clear headlines, proof blocks, and Selar checkout buttons fast.',
+    stack: 'Web App · No-Code Page Builder · Instant Selar Delivery',
+    version: 'v1.0',
+    imageUrl: '/src/assets/images/webapp_commerce_storefront_1795765116557.jpg',
+    basePrice: 24,
+    localPriceLabel: 'TZS 67,500',
+    deliverables: [
+      'Full web application access & page builder studio',
+      'Instant digital delivery via Selar & Make automation',
+      'Conversion-tested layout blocks & commercial rights',
+      'Future product updates included',
+    ],
+    sandboxType: 'commerce',
+    liveDemoUrl: 'https://biasharabase-sale-studio.blessedkapuya.workers.dev',
+    selarUrl: 'https://selar.com/n57778lu4q',
+    featured: false,
+    archived: false,
+    salesCount: 0,
+  },
+  {
+    id: 'prod-quiet-sales-engine',
+    title: 'The Quiet Sales Engine',
+    category: 'Web Apps',
+    tagline:
+      'Step 3 · Turn visitors into paying customers with a calm, beginner-friendly sales workflow.',
+    description:
+      'Built for first-time digital entrepreneurs who want consistent sales without loud, complicated CRM tools. Organize leads, follow up smoothly, and deliver automatically through Selar.',
+    stack: 'Web App · Beginner Friendly · Instant Selar Delivery',
+    version: 'v1.0',
+    imageUrl: '/src/assets/images/webapp_saas_billing_kit_1795765115499.jpg',
+    basePrice: 10,
+    localPriceLabel: 'TZS 25,000',
+    deliverables: [
+      'Full interactive web application access',
+      'Instant digital delivery via Selar & Make automation',
+      'Beginner setup walkthrough & commercial usage rights',
+      'Future product updates included',
+    ],
+    sandboxType: 'saas-billing',
+    liveDemoUrl: 'https://quiet-sales-engine.biasharabase.com',
+    selarUrl: 'https://selar.com/f5am157624',
+    featured: false,
+    archived: false,
+    salesCount: 1,
+  },
+  {
+    id: 'prod-ledgerpulse',
+    title: 'LedgerPulse SaaS Kit',
+    category: 'Launch Kits',
+    tagline: 'Multi-tenant subscription billing, MRR cohorts, and customer portal.',
+    description:
+      'Production-ready SaaS foundation with automated invoice webhooks, metered usage tables, role-based workspace invites, and calibrated revenue charts.',
+    stack: 'React 19 · TypeScript · Tailwind v4',
+    version: 'v3.4',
+    imageUrl: '/src/assets/images/webapp_saas_billing_kit_1795765115499.jpg',
+    basePrice: 129,
+    deliverables: [
+      'Full TypeScript & React source repository',
+      'Subscription checkout & webhook handler templates',
+      '18 responsive financial & cohort UI modules',
+      'Lifetime minor updates & changelog access',
+    ],
+    sandboxType: 'saas-billing',
+    featured: false,
+    archived: true,
+    salesCount: 84,
+  },
+  {
+    id: 'prod-structure-commerce',
+    title: 'Structure Commerce Kit',
+    category: 'Launch Kits',
+    tagline: 'Editorial headless storefront with variant matrix and slide-over bag.',
+    description:
+      'Architectural retail web application engineered for digital goods, studio editions, and boutique hardware with zero-latency category filtering and cart state.',
+    stack: 'React 19 · Vite · Stripe-Ready API',
+    version: 'v2.8',
+    imageUrl: '/src/assets/images/webapp_commerce_storefront_1795765116557.jpg',
+    basePrice: 99,
+    deliverables: [
+      'Storefront grid, PDP drawer & cart persistence',
+      'Variant SKU selector & bundle discount engine',
+      'Order confirmation & downloadable receipt view',
+      'Design token sheet & CSS variables',
+    ],
+    sandboxType: 'commerce',
+    featured: false,
+    archived: true,
+    salesCount: 61,
+  },
+  {
+    id: 'prod-opsflow-board',
+    title: 'OpsFlow Sprint Board',
+    category: 'Launch Kits',
+    tagline: 'High-density kanban, sprint velocity tracking, and issue triage workspace.',
+    description:
+      'Built for teams shipping digital work. Keyboard-first task transitions, priority filtering, and clean tabular sprint summaries.',
+    stack: 'React 19 · TypeScript · Local-First Sync',
+    version: 'v2.1',
+    imageUrl: '/src/assets/images/webapp_workspace_kanban_1795765117370.jpg',
+    basePrice: 89,
+    deliverables: [
+      'Multi-column sprint board with state machine',
+      'Command-ready filter & assignee matrix',
+      'Exportable sprint summary CSV module',
+      'Dark & light calibrated theme tokens',
+    ],
+    sandboxType: 'kanban',
+    featured: false,
+    archived: true,
+    salesCount: 47,
+  },
+  {
+    id: 'prod-apex-portal',
+    title: 'Apex Client Portal',
+    category: 'Launch Kits',
+    tagline: 'White-label agency invoicing, milestone approvals, and file handoff.',
+    description:
+      'Replace scattered spreadsheets and email threads with a single client portal featuring tabular invoice tracking, deliverable sign-off, and payment status.',
+    stack: 'React 19 · Express · TypeScript',
+    version: 'v3.0',
+    imageUrl: '/src/assets/images/webapp_client_portal_1795765117793.jpg',
+    basePrice: 119,
+    deliverables: [
+      'Client-facing invoice ledger & print layout',
+      'Deliverable approval workflow & status log',
+      'Express API routes for client authentication',
+      'White-label branding configuration file',
+    ],
+    sandboxType: 'portal',
+    featured: false,
+    archived: true,
+    salesCount: 53,
+  },
+  {
+    id: 'prod-cymatica-studio',
+    title: 'Cymatica Interactive Engine',
+    category: 'Web Apps',
+    tagline: '15,000-particle Chladni acoustic simulator & Web Audio synth.',
+    description:
+      'Interactive web application combining real-time HTML5 Canvas particle physics, Bessel eigenmodes, and polyphonic Web Audio synthesis.',
+    stack: 'Canvas 2D · Web Audio API · TypeScript',
+    version: 'v1.9',
+    imageUrl: '/src/assets/images/webapp_audio_studio_1795765117471.jpg',
+    basePrice: 149,
+    deliverables: [
+      'Zero-GC Float32Array particle physics engine',
+      'Polyphonic Web Audio synth with procedural reverb',
+      'High-DPI PNG pattern snapshot exporter',
+      'Embeddable React component & math utilities',
+    ],
+    sandboxType: 'cymatic',
+    featured: false,
+    archived: true,
+    salesCount: 38,
+  },
+  {
+    id: 'prod-atlas-docs',
+    title: 'Atlas Docs Workspace',
+    category: 'Launch Kits',
+    tagline: 'Structured developer documentation, SDK snippets, and instant search.',
+    description:
+      'Clean editorial documentation web app with client-side fuzzy search, versioned API tabs, interactive code copy blocks, and table-of-contents tracking.',
+    stack: 'React 19 · Markdown AST · Tailwind v4',
+    version: 'v2.4',
+    imageUrl: '/src/assets/images/webapp_docs_workspace_1795765117550.jpg',
+    basePrice: 69,
+    deliverables: [
+      'Three-column documentation & TOC layout',
+      'Instant client-side article search indexer',
+      'Copyable SDK code block & tab primitives',
+      'SEO OpenGraph & sitemap build script',
+    ],
+    sandboxType: 'docs',
+    featured: false,
+    archived: true,
+    salesCount: 72,
+  },
+];
+
+export const INITIAL_ORDERS: LicenseOrder[] = [];

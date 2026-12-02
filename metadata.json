@@ -1,0 +1,6 @@
+{
+  "name": "Kymatic Atelier",
+  "description": "An interactive acoustic physics and cymatic resonance observatory with live Chladni sand plates, coupled pendulum waves, and Web Audio synthesis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

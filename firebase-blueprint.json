@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A beginner-friendly digital product (Web App, Course, or Launch Kit) published on BiasharaBase.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Web Apps", "Courses", "Launch Kits"]
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1200
+        },
+        "stack": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "basePrice": {
+          "type": "number"
+        },
+        "localPriceLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "deliverables": {
+          "type": "array",
+          "description": "Bounded list of concrete deliverables (1 to 12 items)."
+        },
+        "sandboxType": {
+          "type": "string",
+          "enum": [
+            "saas-billing",
+            "commerce",
+            "kanban",
+            "portal",
+            "cymatic",
+            "docs",
+            "course-syllabus",
+            "offer-finder"
+          ]
+        },
+        "liveDemoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "selarUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "salesCount": {
+          "type": "number"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "tagline",
+        "description",
+        "stack",
+        "version",
+        "imageUrl",
+        "basePrice",
+        "deliverables",
+        "sandboxType",
+        "featured",
+        "archived",
+        "salesCount",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A verified digital license order belonging to an authenticated buyer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "licenseKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 48
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "buyerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of purchased product items (1 to 20 items)."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "totalPaid": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "licenseKey",
+        "buyerName",
+        "buyerEmail",
+        "createdAt",
+        "items",
+        "subtotal",
+        "discountAmount",
+        "totalPaid"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Storefront configuration including the All-in-One Starter Bundle offer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bundleTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "bundleTagline": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "bundlePriceUsd": {
+          "type": "number"
+        },
+        "bundleLocalPriceLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "bundleSelarUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "bundleEnabled": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bundleTitle",
+        "bundleTagline",
+        "bundlePriceUsd",
+        "bundleEnabled",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Public customer win or proof entry displayed on the BiasharaBase storefront.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "roleOrLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "productTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 400
+        },
+        "resultMetric": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorName",
+        "roleOrLocation",
+        "productTitle",
+        "quote",
+        "published",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Early-access waitlist lead for upcoming Courses and Launch Kits; readable only by verified admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "interest": {
+          "type": "string",
+          "enum": ["Courses", "Launch Kits", "Both"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "email", "interest", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin marker document for Creator Studio permissions.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog of BiasharaBase digital products; writable only by verified admin creators."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private buyer license orders containing buyer PII; readable only by the owning user or verified admin."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Storefront configuration for the Starter Bundle CTA; readable publicly, writable only by verified admin."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Customer proof entries; published items readable publicly, writable only by verified admin."
+    },
+    "/waitlist/{entryId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Waitlist leads for upcoming courses and launch kits; append-only create, strictly admin-only read/delete."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry; read-only self-check and never client-writable."
+    }
+  }
+}
